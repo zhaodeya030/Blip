@@ -1,3 +1,4 @@
+export const DEMO_DAYS = 14;
 export const LEVELS=[
   {lv:1,xp:0,form:"pod",name:"Pod",unlock:"Blip arrives as a pod"},
   {lv:2,xp:60,form:"baby",name:"Hatchling",unlock:"Blip hatches"},
@@ -6,6 +7,14 @@ export const LEVELS=[
   {lv:5,xp:400,form:"king",name:"Mature Blip",unlock:"Night-sky home screen"}
 ];
 export const XP={high:30,normal:20,low:10};
+
+// 新版让groq根据难度评分
+export const DIFFICULTY_XP = {
+  easy: 10,
+  medium: 20,
+  hard: 30
+}
+
 export const BADGES=[
   {id:"hatch",ico:"2",name:"Hatched",desc:"Reach level 2"},
   {id:"chat",ico:"3+",name:"Chatterbox",desc:"Add 3+ tasks at once"},
@@ -23,41 +32,25 @@ export const SAMPLES=[
 export const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
 export const STORAGE_KEY = "blip-proto-v1";
 
-/** Three daily prompts: coursework, coordination and a small personal task. */
 export const DEMO_TASKS_BY_DAY = {
-  1: [
-    { title: 'Finish 151 playtest report', time: 'Tonight', prio: 'high' },
-    { title: 'Buy groceries', time: 'After class', prio: 'normal' },
-    { title: 'Reply to group chat', time: 'Before dinner', prio: 'low' }
-  ],
   2: [
-    { title: 'Submit the project proposal', time: 'By 5pm', prio: 'high' },
-    { title: 'Review lecture notes', time: 'After class', prio: 'normal' },
-    { title: 'Water my plants', time: 'Evening', prio: 'low' }
+    { title: "Review lecture notes", time: "Afternoon", prio: "normal" },
+    { title: "Submit project proposal", time: "Tonight", prio: "high" },
+    { title: "Drink a glass of water", time: "", prio: "low" },
+    { title: "Stretch for one minute", time: "", prio: "low" },
+    { title: "Tidy your desk", time: "", prio: "low" },
+    { title: "Read one page", time: "", prio: "low" },
+    { title: "Reply to a message", time: "", prio: "low" },
+    { title: "Take a short walk", time: "", prio: "low" },
+    { title: "Water a plant", time: "", prio: "low" },
+    { title: "Organize your backpack", time: "", prio: "low" },
+    { title: "Review tomorrow’s plan", time: "", prio: "low" },
+    { title: "Put away five items", time: "", prio: "low" }
   ],
   3: [
-    { title: 'Prepare the prototype for playtesting', time: 'By 3pm', prio: 'high' },
-    { title: 'Meet the team to review feedback', time: '4pm', prio: 'normal' },
-    { title: 'Take a short walk', time: 'After dinner', prio: 'low' }
-  ],
-  4: [
-    { title: 'Fix the main issue from the playtest', time: 'Tonight', prio: 'high' },
-    { title: 'Study for the statistics quiz', time: 'Afternoon', prio: 'normal' },
-    { title: 'Tidy my desk', time: 'Before studying', prio: 'low' }
+    { title: "Buy groceries", time: "After class", prio: "normal" }
   ],
   5: [
-    { title: 'Submit the weekly project update', time: 'By 6pm', prio: 'high' },
-    { title: 'Rehearse the demo with my teammates', time: 'After class', prio: 'normal' },
-    { title: 'Pick a movie for tonight', time: 'Evening', prio: 'low' }
-  ],
-  6: [
-    { title: 'Finish the presentation slides', time: 'By noon', prio: 'high' },
-    { title: 'Do laundry', time: 'Afternoon', prio: 'normal' },
-    { title: 'Call a friend', time: 'Evening', prio: 'low' }
-  ],
-  7: [
-    { title: 'Practice the final project presentation', time: 'Afternoon', prio: 'high' },
-    { title: 'Plan next week’s study schedule', time: 'Before dinner', prio: 'normal' },
-    { title: 'Write down one win from this week', time: 'Before bed', prio: 'low' }
+    { title: "Clean my desk", time: "", prio: "low" }
   ]
 };

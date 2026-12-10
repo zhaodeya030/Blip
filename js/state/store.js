@@ -1,8 +1,10 @@
+import { DEMO_DAYS } from '../config/game.js';
+import { feedPet } from '../domain/fullness.js';
 import { getStateError } from '../services/storage.js?v=weekly-history-2';
 import { isBlipColor } from '../config/art.js';
 import { SAMPLES } from '../config/game.js?v=daily-demo-1';
 import { fresh } from './initial-state.js?v=daily-demo-1';
-import { completeTask, addTasks, advanceDay } from '../domain/progression.js?v=daily-demo-1';
+import { cleanPetName, completeTask, uncompleteTask, addTasks, advanceDay } from '../domain/progression.js?v=daily-demo-1';
 
 /** Single state owner. Subscribers receive a snapshot after persistence. */
 export function createStore(storage) {
@@ -16,24 +18,43 @@ export function createStore(storage) {
   }
   return {
     getState: snapshot,
+    setDebugXp(id, xp) {
+      const task = state.tasks.find(task => task.id === id);
+      if (!task || task.rewardVersion !== 'dev' || task.done ||
+          !Number.isSafeInteger(xp) || xp < 0 || xp > 100000) return false;
+      task.xp = xp;
+      commit();
+      return true;
+    },
+    feedPet() {
+      const events = feedPet(state);
+      if (events.length) commit(events);
+    },
     chooseColor(color) {
       if (!isBlipColor(color)) return false;
       state.color = color;
       commit([{ type: 'color-chosen', color }]);
       return true;
     },
+    renamePet(value) {
+      const name = cleanPetName(value);
+      if (name) state.name = name;
+      else delete state.name;
+      commit([{ type: 'pet-renamed' }]);
+    },
     subscribe(listener) {
       listeners.add(listener);
       return () => listeners.delete(listener);
     },
     completeTask(id) { commit(completeTask(state, id)); },
+    uncompleteTask(id) { commit(uncompleteTask(state, id)); },
     deleteTask(id) {
       state.tasks = state.tasks.filter(task => task.id !== id);
       commit();
     },
     addTasks(drafts) { commit(addTasks(state, drafts)); },
     advanceDay() {
-      if (state.day >= 7) return;
+      if (state.day >= DEMO_DAYS) return;
       // Roll over a draft: never commit a new day without its complete snapshot.
       const draft = snapshot();
       const events = advanceDay(draft);

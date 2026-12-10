@@ -1,14 +1,26 @@
 /* Blip tab */
 .stage{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:18px;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
 .stage .big{height:130px;display:grid;place-items:center}
-.stage h3{font-size:22px}
+.blip-speech-wrap{width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;margin:8px 0 4px}
+/* Pixel-art dialog box: 4px pixel outline with notched corners, pixel tail and an RPG-style blink prompt. */
+.blip-speech{--px:4px;--out:#9996ff;--fill:color-mix(in srgb,var(--surface) 84%,#9996ff);--hi:color-mix(in srgb,var(--fill) 70%,#fff);--lo:color-mix(in srgb,var(--fill) 80%,#000);--drop:color-mix(in srgb,#9996ff 30%,transparent);
+  position:relative;width:calc(100% - 2*var(--px));min-height:64px;margin:16px var(--px) calc(2*var(--px));padding:14px 18px 18px;border:0;border-radius:0;background:var(--fill);color:var(--ink);font:inherit;font-size:14px;line-height:1.5;text-align:center;overflow-wrap:anywhere;cursor:pointer;
+  box-shadow:0 calc(-1*var(--px)) 0 0 var(--out),0 var(--px) 0 0 var(--out),calc(-1*var(--px)) 0 0 0 var(--out),var(--px) 0 0 0 var(--out),inset 0 var(--px) 0 0 var(--hi),inset 0 calc(-1*var(--px)) 0 0 var(--lo),var(--px) calc(2*var(--px)) 0 0 var(--drop),calc(2*var(--px)) var(--px) 0 0 var(--drop)}
+.blip-speech::before{content:"";position:absolute;left:calc(50% - 2px);top:0;width:4px;height:4px;
+  box-shadow:0 -16px 0 0 var(--out),-4px -12px 0 0 var(--out),0 -12px 0 0 var(--fill),4px -12px 0 0 var(--out),-8px -8px 0 0 var(--out),-4px -8px 0 0 var(--fill),0 -8px 0 0 var(--fill),4px -8px 0 0 var(--fill),8px -8px 0 0 var(--out),-4px -4px 0 0 var(--fill),0 -4px 0 0 var(--fill),4px -4px 0 0 var(--fill)}
+.blip-speech::after{content:"\25BC";position:absolute;right:10px;bottom:5px;font-family:var(--f-pixel);font-size:9px;line-height:1;color:var(--out);animation:speech-blink 1s steps(1) infinite}
+.blip-speech:hover,.blip-speech:focus-visible{--out:var(--blip);outline:none}
+@keyframes speech-blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.blip-speech::after{animation:none}}
+.blip-speech-wrap>.hint{font-size:11px}
+.stage h3{font-size:22px;max-width:100%;overflow-wrap:anywhere}
 .bob{animation:bob 2.4s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-6px)}}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .stat{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center}
 .stat b{display:block;font-family:var(--f-display);font-size:22px;font-variant-numeric:tabular-nums}
 .stat span{font-size:11px;color:var(--muted)}
-.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px 6px;align-items:start}
 .week-day{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;padding:0;border:0;background:none;font:inherit;font-size:11px;color:var(--muted)}
 .week-square{display:block;width:100%;aspect-ratio:1;border-radius:8px;background:var(--line)}
 .week-square.on{background:var(--blip)}
@@ -43,3 +55,107 @@
 .review-header .btn{padding:5px 8px;font-size:11px}
 .review-banner p{margin-top:4px;color:var(--muted)}
 button:disabled{cursor:not-allowed;opacity:.5}
+
+/* Daily energy: layered CSS effects preserve the original pixel artwork. */
+.stage .big{height:190px;width:100%;isolation:isolate}
+.energy-pet{--energy:#62ddff;position:relative;display:grid;place-items:center;width:180px;height:180px}
+.energy-body{position:relative;z-index:2;transition:filter .4s}
+.energy-aura,.energy-ring,.energy-wave{position:absolute;pointer-events:none;border-radius:50%}
+.energy-aura{inset:12px;background:radial-gradient(circle,var(--energy),transparent 68%);opacity:0;transition:opacity .5s;filter:blur(12px)}
+.energy-ring{inset:15px;opacity:0;background:conic-gradient(from 0deg,transparent 10%,var(--energy),transparent 45%,#bb89ff,transparent 80%);padding:2px;mask:linear-gradient(#fff 0 0) content-box exclude,linear-gradient(#fff 0 0);animation:energy-orbit 7s linear infinite}
+.ring-two{inset:0;animation-direction:reverse;animation-duration:11s}
+.fullness-1 .energy-aura{opacity:.22}
+.fullness-1 .energy-body,.fullness-hud.fullness-1{filter:drop-shadow(0 0 4px #62ddff80)}
+.fullness-2 .energy-aura{opacity:.38;animation:energy-breathe 3s ease-in-out infinite}
+.fullness-2 .ring-one{opacity:.65}
+.fullness-2 .energy-body,.fullness-hud.fullness-2{filter:drop-shadow(0 0 7px #62ddffb0)}
+.fullness-3,.fullness-4{--energy:#bc91ff}
+.fullness-3 .energy-aura{opacity:.55;animation:energy-breathe 2.6s ease-in-out infinite}
+.fullness-3 .ring-one,.fullness-4 .energy-ring{opacity:1}
+.fullness-3 .energy-body,.fullness-hud.fullness-3{filter:drop-shadow(0 0 9px #b493ff)}
+.fullness-4{--energy:#ffd875}
+.fullness-4 .energy-aura{opacity:.65;animation:energy-breathe 2s ease-in-out infinite}
+.fullness-4 .energy-body,.fullness-hud.fullness-4{filter:drop-shadow(0 0 9px #ffd875) drop-shadow(0 0 16px #bb89ff90)}
+.energy-particles{position:absolute;inset:0;pointer-events:none;opacity:0}
+.fullness-3 .energy-particles,.fullness-4 .energy-particles{opacity:1}
+.energy-particles i{position:absolute;left:calc(12% + var(--i)*10%);top:var(--y);width:4px;height:4px;background:var(--energy);box-shadow:0 0 8px var(--energy);animation:energy-spark 2.8s ease-in-out infinite;animation-delay:calc(var(--i)*-.37s)}
+.energy-wave{inset:15px;border:2px solid var(--energy);opacity:0}
+.energy-goal .energy-wave{animation:energy-burst .9s ease-out}
+.energy-gain{position:absolute;z-index:3;top:25px;color:var(--energy);font-family:var(--f-pixel);font-size:18px;opacity:0;text-shadow:0 0 12px var(--energy)}
+.energy-fed .energy-gain{animation:energy-gain .85s ease-out}
+.energy-fed .energy-body,.fullness-hud.energy-fed{animation:energy-feed .5s ease-out}
+.fullness-hud{display:block}
+.fullness-panel{width:100%;padding:8px 0 12px}
+.fullness-heading{display:flex;justify-content:space-between;gap:12px;font-size:12px;margin-bottom:8px}
+.fullness-heading strong{color:var(--ink);font-variant-numeric:tabular-nums}
+.fullness-track{height:7px;background:var(--line);border-radius:99px;overflow:hidden}
+#fullnessFill{height:100%;width:0;background:linear-gradient(90deg,#62ddff,#bc91ff,#ffd875);border-radius:inherit;transition:width .4s ease}
+#fullnessNote{margin-top:8px;line-height:1.5}
+@keyframes energy-orbit{to{transform:rotate(360deg)}}
+@keyframes energy-breathe{50%{transform:scale(1.12);opacity:.3}}
+@keyframes energy-spark{0%,100%{transform:translateY(10px) scale(.5);opacity:.15}50%{transform:translateY(-16px) scale(1);opacity:1}}
+@keyframes energy-burst{0%{opacity:.9;transform:scale(.7)}100%{opacity:0;transform:scale(1.65)}}
+@keyframes energy-gain{0%{opacity:0;transform:translateY(8px)}25%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+@keyframes energy-feed{50%{transform:translateY(-6px) scale(1.08)}}
+.energy-static *{animation:none!important}
+.energy-static .energy-particles i{opacity:.6}
+@media(prefers-reduced-motion:reduce){.energy-pet *,.fullness-hud.energy-fed{animation:none!important}.energy-body,#fullnessFill{transition:none}.energy-particles i{opacity:.6}}
+
+/* Amplified energy treatment for playtest visibility. */
+.stage .big{height:220px}
+.energy-pet{width:210px;height:210px}
+.energy-aura{inset:-4px;filter:blur(7px);background:radial-gradient(circle,var(--energy) 0%,transparent 72%)}
+.energy-ring{inset:12px;padding:5px;filter:drop-shadow(0 0 6px var(--energy));animation-duration:3s}
+.ring-two{inset:-3px;padding:3px;animation-duration:4.5s}
+.fullness-1 .energy-aura{opacity:.55}
+.fullness-1 .energy-body,.fullness-hud.fullness-1{filter:drop-shadow(0 0 7px #62ddff) drop-shadow(0 0 15px #62ddffaa)}
+.fullness-2 .energy-aura{opacity:.75}
+.fullness-2 .ring-one{opacity:1}
+.fullness-2 .energy-body,.fullness-hud.fullness-2{filter:drop-shadow(0 0 9px #62ddff) drop-shadow(0 0 22px #62ddffcc)}
+.fullness-3 .energy-aura{opacity:.9}
+.fullness-3 .ring-two{opacity:.65}
+.fullness-3 .energy-body,.fullness-hud.fullness-3{filter:drop-shadow(0 0 10px #bc91ff) drop-shadow(0 0 25px #bc91ff)}
+.fullness-4 .energy-aura{opacity:1;background:radial-gradient(circle,#ffd875 0%,#bc91ff88 45%,transparent 72%)}
+.fullness-4 .energy-body,.fullness-hud.fullness-4{filter:drop-shadow(0 0 10px #ffe8a6) drop-shadow(0 0 22px #ffd875) drop-shadow(0 0 32px #bc91ff)}
+.energy-particles i{width:7px;height:7px;box-shadow:0 0 8px #fff,0 0 18px var(--energy);animation-duration:1.8s}
+.fullness-4 .energy-particles i{width:9px;height:9px;background:#fff3bd}
+.energy-wave{border-width:5px;box-shadow:0 0 20px var(--energy),inset 0 0 15px var(--energy)}
+.energy-goal .energy-wave{animation-duration:1.3s}
+.energy-gain{font-size:26px;top:15px}
+@keyframes energy-breathe{50%{transform:scale(1.16);opacity:.55}}
+@keyframes energy-spark{0%,100%{transform:translateY(18px) rotate(0deg) scale(.6);opacity:.3}50%{transform:translateY(-26px) rotate(90deg) scale(1.2);opacity:1}}
+@keyframes energy-feed{50%{transform:translateY(-12px) scale(1.18)}}
+
+/* Daily accessories are CSS shapes, independent of XP evolution artwork. */
+.energy-body{display:grid;place-items:center}
+
+/* The HUD uses the same scene, scaled as a whole to keep accessories aligned. */
+#hudPet{position:relative;isolation:isolate}
+#hudPet > .energy-pet{position:absolute;left:50%;top:50%;margin-left:-105px;margin-top:-105px;transform:scale(.36);transform-origin:center}
+#hudPet .energy-body .blip-art{width:120px;height:120px}
+.feeding-controls{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 8px;font-size:13px}
+.feeding-controls .btn{font-size:12px;max-width:65%}
+
+/* Today header: Blip breathes while idle and hops when a task is finished. */
+#hudPet .energy-body .blip-art{transform-origin:50% 85%;animation:pet-breathe 3.2s ease-in-out infinite}
+#hudPet.hop .energy-body .blip-art{animation:pet-hop .6s cubic-bezier(.3,.7,.4,1)}
+@keyframes pet-breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.04,.96)}}
+@keyframes pet-hop{0%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.12,.86)}50%{transform:translateY(-34px) scale(.94,1.08)}80%{transform:translateY(0) scale(1.08,.92)}100%{transform:translateY(0) scale(1,1)}}
+.flyxp{position:absolute;left:0;top:0;z-index:6;opacity:0;pointer-events:none;font-family:var(--f-pixel);font-size:15px;color:var(--blip);text-shadow:0 2px 8px rgba(0,0,0,.35);white-space:nowrap}
+.bar.bar-pulse{animation:bar-pulse .5s ease-out}
+@keyframes bar-pulse{0%{box-shadow:0 0 0 0 #49baffaa}60%{box-shadow:0 0 0 5px #49baff33}100%{box-shadow:0 0 0 0 transparent}}
+@media (prefers-reduced-motion:reduce){#hudPet .energy-body .blip-art,#hudPet.hop .energy-body .blip-art,.bar.bar-pulse{animation:none}}
+
+/* Daily-fullness halo (pixel art per Blip color) replaces the CSS rings and scepter. */
+.energy-aura,.energy-ring{display:none}
+.happy-halo{position:absolute;z-index:1;left:50%;top:50%;width:190px;height:190px;margin:-95px 0 0 -95px;image-rendering:pixelated;pointer-events:none;animation:halo-glow 3s ease-in-out infinite,pet-float 3.4s ease-in-out infinite}
+@keyframes halo-glow{0%,100%{opacity:.85;scale:1}50%{opacity:1;scale:1.04}}
+
+/* Idle float: the pet (and its halo) drift up and down on Today and the Blip tab. */
+.energy-body{animation:pet-float 3.4s ease-in-out infinite}
+@keyframes pet-float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+/* Keep floating while the feed bounce plays (transform vs. translate do not clash). */
+.energy-fed .energy-body{animation:energy-feed .5s ease-out,pet-float 3.4s ease-in-out infinite}
+
+/* Only the halo remains: no crown, scepter, banners, rays or sparkles. */
+.energy-particles{display:none}
